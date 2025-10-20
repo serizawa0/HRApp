@@ -1,0 +1,13 @@
+
+<div class="flex column">
+    <h1>Connexion</h1>
+    <form [formGroup]="loginForm">
+        <div class="flex row">
+            <input type="text" name="" id="" formControlName="userName" placeholder="nom d'utilisateur">
+        </div>
+        <div class="flex row">
+            <input type="password" name="" id="" formControlName="password" placeholder="mot de passe">
+        </div>
+        <button (click)="logIntoTheApp()">Valider</button>
+    </form>
+</div>

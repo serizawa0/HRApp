@@ -1,0 +1,44 @@
+<div class="grid grid-5-2">
+    <div class="table-section full-parent-width">
+        <table class="full-parent-width">
+            <thead>
+                <tr>
+                    <td>Matricule</td>
+                    <td>Nom</td>
+                    <td>Poste</td>
+                    <td>Contact</td>
+                </tr>
+                <tr>
+                    <td><button (click)="openAddWorker()">Ajout de worker</button></td>
+                </tr>
+            </thead>
+            <tbody>
+                @for (item of fullList; track $index) {
+                    <tr>
+                        <td>
+                            <h1>{{ item.cat }}</h1>
+                        </td>
+                    </tr>
+                    @for (worker of item.Workers; track $index) {
+                        <tr (click)="openDetails(worker)">
+                            <td>
+                            <p>{{ worker.matricule }}</p>
+                            </td>
+                            <td>{{ worker.fullName }}</td>
+                            <td>{{ worker.post }}</td>
+                            <td>{{ worker.contact }}</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="flex column">
+        @if (detailWorker) {
+            <app-worker-detail [worker]="detailWorker" (changement)="getWorkers()"></app-worker-detail>
+        }
+        @else {
+            <h1>Détails</h1>
+        }
+    </div>
+</div>

@@ -1,0 +1,9 @@
+<div class="flex column space-between full-height back-sidebar">
+    <div class="flex column back-sidebar gap-1px">
+        <p class="but nav back-sidebar" (click)="navigate('app')" [ngClass]="{ 'active':currentURL==='/app' }">Calendrier</p>
+        <p class="but nav back-sidebar" (click)="navigate('app/staff')" [ngClass]="{ 'active':currentURL==='/app/staff' }">Effectif</p>
+        <p class="but nav back-sidebar" (click)="navigate('app/rule')" [ngClass]="{ 'active':currentURL==='/app/rule' }">Règlement interne</p>
+        <p class="but nav back-sidebar" (click)="navigate('app/about')" [ngClass]="{ 'active':currentURL==='/app/about' }">About GBL</p>
+    </div>
+    <p class="but back-sidebar">Log out</p>
+</div>

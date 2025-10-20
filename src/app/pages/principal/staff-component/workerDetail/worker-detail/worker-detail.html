@@ -1,0 +1,84 @@
+<div class="flex column">
+    <div class="flex row">
+        <button (click)="toggleEdit()">Edit</button>
+        <button>Delete</button>
+    </div>
+    <form [formGroup]="editWorkerForm">
+        <div class="flex column">
+            @if (editState) {
+                <input type="text" formControlName="matricule" class="info-case input">
+            }
+            @else {
+                <h1 class="info-case">{{ worker.matricule }}</h1>
+            }
+        </div>
+        <div class="flex column">
+            @if (editState) {
+                <input type="text" formControlName="fullName" class="info-case input">
+            }
+            @else {
+                <h1 class="info-case">{{ worker.fullName }}</h1>
+            }
+        </div>
+        <div class="flex column">
+            @if (editState) {
+                <input type="text" formControlName="post" class="info-case input">
+            }
+            @else {
+                <p class="info-case">{{ worker.post }}</p>
+            }
+        </div>
+        <div class="flex column">
+            @if (editState) {
+                <input type="tel" formControlName="contact" class="info-case input">
+            }
+            @else {
+                <p class="info-case">{{ worker.contact }}</p>
+            }
+        </div>
+        <div class="flex column">
+            @if (editState) {
+                <input type="tel" formControlName="salaire" class="info-case input">
+            }
+            @else {
+                <p class="info-case">{{ worker.salaire }}Ariary</p>
+            }
+        </div>
+        @if (editState) {
+            <button (click)="validateEdit()">Valider</button>
+        }
+        <div class="flex column">
+            <h1>Documents</h1>
+            <div class="flex column">
+                @if (worker.documents) {
+                    @for (item of worker.documents; track $index) {
+                        <p>{{ item.name }}</p>
+                    }
+                }
+                <button>+</button>  
+            </div>
+        </div>
+        <div class="flex column">
+            <h1>Congés</h1>
+            <div class="flex column">
+                @if (worker.conge) {
+                    @for (item of worker.conge; track $index) {
+                        <p>{{ item.date }}: {{ item.cause }}</p>
+                    }
+                }
+                <button>+</button>
+            </div>
+        </div>
+        <div class="flex column">
+            <h1>Absences</h1>
+            <div class="flex column">
+                @if (worker.absence) {
+                    @for (item of worker.absence; track $index) {
+                        <p>{{ item.date }}: {{ item.cause }}</p>
+                    }
+                }
+                <button>+</button>
+            </div>
+        </div>
+    </form>
+</div>

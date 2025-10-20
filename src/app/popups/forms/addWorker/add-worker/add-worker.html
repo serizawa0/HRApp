@@ -1,0 +1,40 @@
+<div class="flex column">
+    <h1>Formulaire</h1>
+    <form action="" [formGroup]="workerForm">
+        <div class="flex column">
+            <div class="flex row space-between">
+                <label for="">Catégorie</label>
+                <select name="" id="" formControlName="catId">
+                    @for (item of cat; track $index) {
+                        <option [value]="item.id">{{ item.cat }}</option>
+                    }
+                </select>
+            </div>
+            <div class="flex row space-between">
+                <label for="">Matricule</label>
+                <input type="text" name="" id="" formControlName="matricule">
+            </div>
+            <div class="flex row space-between">
+                <label for="">Nom complet</label>
+                <input type="text" name="" id="" formControlName="fullName">
+            </div>
+            <div class="flex row space-between">
+                <label for="">Poste</label>
+                <input type="text" name="" id="" formControlName="post">
+            </div>
+            <div class="flex row space-between">
+                <label for="">CIN</label>
+                <input type="number" name="" id="" formControlName="CIN">
+            </div>
+            <div class="flex row space-between">
+                <label for="">Contact</label>
+                <input type="tel" name="" id="" formControlName="contact">
+            </div>
+            <div class="flex row space-between">
+                <label for="">Base salaire</label>
+                <input type="number" name="" id="" formControlName="salaire">
+            </div>
+            <button (click)="validateForm()">Valider</button>
+        </div>
+    </form>
+</div>

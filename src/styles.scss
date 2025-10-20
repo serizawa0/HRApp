@@ -1,1 +1,97 @@
 /* You can add global styles to this file, and also import other style files */
+/* You can add global styles to this file, and also import other style files */
+*{
+    padding: 0;
+    margin: 0;
+    font-family: 'gblFont';
+}
+
+
+@font-face {
+    font-family: 'gblFont';
+    src: url(../public/fonts/Montserrat-VariableFont_wght.ttf);
+}
+
+.full-height{
+    height: 100vh;
+    background-color: #eee;
+}
+.full-width{
+    width: 100%;
+}
+
+.flex{
+    display: flex;
+}
+.flex.column{
+    flex-direction: column;
+}
+.flex.row{
+    flex-direction: row;
+}
+
+.flex.space-between{
+    justify-content: space-between;
+}
+
+.flex-end{
+    align-self: flex-end;
+}
+
+.gap-1px{
+    gap: 1px;
+}
+
+.padding-05{
+    padding: 0.5em;
+}
+
+.gap-05{
+    gap: 0.5em;
+}
+.gap-025{
+    gap: 0.25em;
+}
+
+.grid{
+    display: grid;
+}
+.grid-7{
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+}
+.grid-4-2{
+    grid-template-columns: 4fr 2fr;
+}
+
+.grid-5-2{
+    grid-template-columns: 5fr 2fr;
+}
+
+.grid-1-4{
+    grid-template-columns: 1fr 4fr;
+}
+
+.grid-1-6{
+    grid-template-columns: 1fr 6fr;
+}
+
+.full-parent-width{
+    width:100%
+}
+
+.but{
+    padding: 1em;
+}
+.but.nav{
+    cursor: pointer;
+    transition: 0.5s;
+}
+.but.nav:hover{
+    background: rgba($color: #fff, $alpha: 0.50);
+}
+
+.dark-backdrop{
+    background: rgba($color: #fff, $alpha: 0.8);
+}
+
+

@@ -1,0 +1,25 @@
+<div class="grid grid-4-2">
+    <div class="flex column">
+        <h1>Calendrier</h1>
+        <div class="flex row gap-05">
+            <h1 class="padding-05"> {{ months[currentMonth] }} {{ currentYear }} </h1>
+            <div class="flex row">
+                <button class="arrow padding-05" (click)="navigateInMonth(-1)"><</button>
+                <button class="arrow padding-05" (click)="navigateInMonth(1)">></button>
+            </div>
+        </div>
+        <div class="grid grid-7 gap-025">
+            @for (item of week_days; track $index) {
+                <div class="flex column">
+                    <p class="flex-end"> {{ item }} </p>
+                </div>
+            }
+            @for (item of days; track $index) {
+                <div class="case-day" [ngClass]="{ 'out-range': item.getMonth() !== currentMonth, 'today':checkToday(item), 'isSelected':isSelected(item) }"    (click)="selectDate(item)">
+                    <p class="flex-end"> {{ item.getDate() }} </p>
+                </div>
+            }
+        </div>
+    </div>
+    <app-calendar-content-component [day]="selectedDate"></app-calendar-content-component>
+</div>
